@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build context is the repository root (it needs Directory.*.props and global.json).
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /repo
 
 # 1. Restore first, from project files only, so this layer is cached until dependencies change.
