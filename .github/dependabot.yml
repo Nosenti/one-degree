@@ -1,18 +1,29 @@
 version: 2
+# Major upgrades (.NET 10 -> 11, Node 22 -> 25, EF Core 10 -> 11) are deliberate decisions
+# with an ADR, not bot PRs. Dependabot only proposes minor and patch updates.
 updates:
   - package-ecosystem: nuget
     directory: /
     schedule: { interval: weekly }
     groups:
       dotnet: { patterns: ["*"] }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /src/web
     schedule: { interval: weekly }
     groups:
       web: { patterns: ["*"] }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
   - package-ecosystem: docker
     directories: [/src/api/OneDegree.Api, /src/web]
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
