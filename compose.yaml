@@ -1,0 +1,48 @@
+# One command runs the whole stack:  docker compose up --build
+#   Web app      http://localhost:3000
+#   API explorer http://localhost:5080/scalar
+#   PostgreSQL   localhost:5432 (user/password/db: onedegree, override in .env)
+
+name: one-degree
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-onedegree}
+      POSTGRES_USER: ${POSTGRES_USER:-onedegree}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-onedegree}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: src/api/OneDegree.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=${POSTGRES_DB:-onedegree};Username=${POSTGRES_USER:-onedegree};Password=${POSTGRES_PASSWORD:-onedegree}
+      Database__MigrateOnStartup: "true"
+    ports:
+      - "5080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: src/web
+    ports:
+      - "3000:8080"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:

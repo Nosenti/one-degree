@@ -1,0 +1,5 @@
+# Test projects: readability beats micro-optimisation
+[*.cs]
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA2234.severity = none

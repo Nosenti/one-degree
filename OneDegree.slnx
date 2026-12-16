@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/api/">
+    <Project Path="src/api/OneDegree.Api/OneDegree.Api.csproj" />
+    <Project Path="src/api/OneDegree.Application/OneDegree.Application.csproj" />
+    <Project Path="src/api/OneDegree.Domain/OneDegree.Domain.csproj" />
+    <Project Path="src/api/OneDegree.Infrastructure/OneDegree.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OneDegree.Api.IntegrationTests/OneDegree.Api.IntegrationTests.csproj" />
+    <Project Path="tests/OneDegree.Application.UnitTests/OneDegree.Application.UnitTests.csproj" />
+    <Project Path="tests/OneDegree.ArchitectureTests/OneDegree.ArchitectureTests.csproj" />
+    <Project Path="tests/OneDegree.Domain.UnitTests/OneDegree.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
