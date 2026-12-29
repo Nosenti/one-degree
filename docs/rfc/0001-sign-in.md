@@ -131,7 +131,10 @@ The app must not go online before all three are merged.
 
 Once accepted, record "server-side sign-in with a session cookie" as ADR 0005.
 
+## Decisions
+
+- Google is the only sign-in method at first. Anyone without a Google account cannot join until a second method exists.
+
 ## Open questions
 
-1. Is Google alone enough for the first users? This draft assumes yes. Anyone without a Google account cannot join until a second method exists.
-2. Is 14 days the right session length? It is a setting, so it is easy to change.
+- Is 14 days the right session length? It is a setting, so it is easy to change.
